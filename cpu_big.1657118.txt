@@ -1,0 +1,159 @@
+Sender: LSF System <lsfadmin@polus-c4-ib.bmc.hpc.cs.msu.ru>
+Subject: Job 1657118: <#!/bin/bash;#BSUB -n 20;#BSUB -W 00:30;#BSUB -o "cpu_big.%J.out";#BSUB -e "cpu_big.%J.err";#BSUB -R "span[hosts=1]"; N=800;PARAMS="1 pi"; for p in $PARAMS; do;    echo "[SEQ] Размер сетки: $N | Граница: $p";    ./seq $N $p;    echo "--------------------------------------";     echo "[OMP] Размер сетки: $N | Граница: $p | Потоков: 20";    ./omp $N $p 20;    echo "--------------------------------------";     echo "[OMP] Размер сетки: $N | Граница: $p | Потоков: 160";    ./omp $N $p 160;    echo "--------------------------------------";     echo "[MPI] Размер сетки: $N | Граница: $p | Процессов: 20";    mpirun -np 20 ./mpi $N $p;    echo "--------------------------------------";     echo "[HYBRID] Размер сетки: $N | Граница: $p | Процессов: 20 | Потоков: 8";    OMP_NUM_THREADS=8 mpirun -np 20 ./hybrid $N $p;    echo "--------------------------------------";done; echo "ну всё"> in cluster <MSUCluster> Done
+
+Job <#!/bin/bash;#BSUB -n 20;#BSUB -W 00:30;#BSUB -o "cpu_big.%J.out";#BSUB -e "cpu_big.%J.err";#BSUB -R "span[hosts=1]"; N=800;PARAMS="1 pi"; for p in $PARAMS; do;    echo "[SEQ] Размер сетки: $N | Граница: $p";    ./seq $N $p;    echo "--------------------------------------";     echo "[OMP] Размер сетки: $N | Граница: $p | Потоков: 20";    ./omp $N $p 20;    echo "--------------------------------------";     echo "[OMP] Размер сетки: $N | Граница: $p | Потоков: 160";    ./omp $N $p 160;    echo "--------------------------------------";     echo "[MPI] Размер сетки: $N | Граница: $p | Процессов: 20";    mpirun -np 20 ./mpi $N $p;    echo "--------------------------------------";     echo "[HYBRID] Размер сетки: $N | Граница: $p | Процессов: 20 | Потоков: 8";    OMP_NUM_THREADS=8 mpirun -np 20 ./hybrid $N $p;    echo "--------------------------------------";done; echo "ну всё"> was submitted from host <polus-ib.bmc.hpc.cs.msu.ru> by user <edu-cmc-skmodel26-628-05> in cluster <MSUCluster> at Mon Dec 14 13:42:36 2026
+Job was executed on host(s) <20*polus-c4-ib.bmc.hpc.cs.msu.ru>, in queue <short>, as user <edu-cmc-skmodel26-628-05> in cluster <MSUCluster> at Mon Dec 14 13:55:56 2026
+</home_edu/edu-cmc-skmodel26-628/edu-cmc-skmodel26-628-05> was used as the home directory.
+</home_edu/edu-cmc-skmodel26-628/edu-cmc-skmodel26-628-05> was used as the working directory.
+Started at Mon Dec 14 13:55:56 2026
+Terminated at Mon Dec 14 14:12:44 2026
+Results reported at Mon Dec 14 14:12:44 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -n 20
+#BSUB -W 00:30
+#BSUB -o "cpu_big.%J.out"
+#BSUB -e "cpu_big.%J.err"
+#BSUB -R "span[hosts=1]"
+
+N=800
+PARAMS="1 pi"
+
+for p in $PARAMS; do
+    echo "[SEQ] Размер сетки: $N | Граница: $p"
+    ./seq $N $p
+    echo "--------------------------------------"
+
+    echo "[OMP] Размер сетки: $N | Граница: $p | Потоков: 20"
+    ./omp $N $p 20
+    echo "--------------------------------------"
+
+    echo "[OMP] Размер сетки: $N | Граница: $p | Потоков: 160"
+    ./omp $N $p 160
+    echo "--------------------------------------"
+
+    echo "[MPI] Размер сетки: $N | Граница: $p | Процессов: 20"
+    mpirun -np 20 ./mpi $N $p
+    echo "--------------------------------------"
+
+    echo "[HYBRID] Размер сетки: $N | Граница: $p | Процессов: 20 | Потоков: 8"
+    OMP_NUM_THREADS=8 mpirun -np 20 ./hybrid $N $p
+    echo "--------------------------------------"
+done
+
+echo "ну всё"
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   5386.12 sec.
+    Max Memory :                                 13285 MB
+    Average Memory :                             11822.13 MB
+    Total Requested Memory :                     -
+    Delta Memory :                               -
+    Max Swap :                                   -
+    Max Processes :                              24
+    Max Threads :                                209
+    Run time :                                   1007 sec.
+    Turnaround time :                            1808 sec.
+
+The output (if any) follows:
+
+[SEQ] Размер сетки: 800 | Граница: 1
+Error = 2.559491e-08
+Elapsed time = 137.389 seconds
+Init time = 134.030688 seconds
+Compute time = 137.388963 seconds
+Error time = 124.974848 seconds
+Finalize time = 0.160536 seconds
+--------------------------------------
+[OMP] Размер сетки: 800 | Граница: 1 | Потоков: 20
+Error = 2.559491e-08
+Elapsed time = 8.311 seconds
+Init time = 16.542521 seconds
+Compute time = 8.311380 seconds
+Error time = 7.672728 seconds
+Finalize time = 0.167763 seconds
+--------------------------------------
+[OMP] Размер сетки: 800 | Граница: 1 | Потоков: 160
+Error = 2.559491e-08
+Elapsed time = 7.759 seconds
+Init time = 11.990139 seconds
+Compute time = 7.758646 seconds
+Error time = 5.254496 seconds
+Finalize time = 0.170792 seconds
+--------------------------------------
+[MPI] Размер сетки: 800 | Граница: 1 | Процессов: 20
+Error = 2.559491e-08
+Elapsed time = 12.764 seconds
+Init time = 4.534503 seconds
+Compute time = 12.464455 seconds
+Comm time = 8.701400 seconds
+Error time = 3.182305 seconds
+Finalize time = 0.111872 seconds
+--------------------------------------
+[HYBRID] Размер сетки: 800 | Граница: 1 | Процессов: 20 | Потоков: 8
+Error = 2.559491e-08
+Elapsed time = 21.371 seconds
+Init time = 7.449013 seconds
+Compute time = 16.556816 seconds
+Comm time = 15.186619 seconds
+Error time = 4.996963 seconds
+Finalize time = 0.010154 seconds
+--------------------------------------
+[SEQ] Размер сетки: 800 | Граница: pi
+Error = 2.559491e-08
+Elapsed time = 137.361 seconds
+Init time = 133.175123 seconds
+Compute time = 137.360794 seconds
+Error time = 124.284593 seconds
+Finalize time = 0.116823 seconds
+--------------------------------------
+[OMP] Размер сетки: 800 | Граница: pi | Потоков: 20
+Error = 2.559491e-08
+Elapsed time = 7.816 seconds
+Init time = 16.349553 seconds
+Compute time = 7.816015 seconds
+Error time = 7.630900 seconds
+Finalize time = 0.166389 seconds
+--------------------------------------
+[OMP] Размер сетки: 800 | Граница: pi | Потоков: 160
+Error = 2.559491e-08
+Elapsed time = 7.909 seconds
+Init time = 11.359126 seconds
+Compute time = 7.908748 seconds
+Error time = 5.197114 seconds
+Finalize time = 0.172112 seconds
+--------------------------------------
+[MPI] Размер сетки: 800 | Граница: pi | Процессов: 20
+Error = 2.559491e-08
+Elapsed time = 12.755 seconds
+Init time = 4.529044 seconds
+Compute time = 12.462417 seconds
+Comm time = 8.652021 seconds
+Error time = 3.169876 seconds
+Finalize time = 0.112621 seconds
+--------------------------------------
+[HYBRID] Размер сетки: 800 | Граница: pi | Процессов: 20 | Потоков: 8
+Error = 2.559491e-08
+Elapsed time = 21.491 seconds
+Init time = 7.219760 seconds
+Compute time = 16.411965 seconds
+Comm time = 15.376448 seconds
+Error time = 5.140091 seconds
+Finalize time = 0.010092 seconds
+--------------------------------------
+ну всё
+
+
+PS:
+
+Read file <cpu_big.1657118.err> for stderr output of this job.
+

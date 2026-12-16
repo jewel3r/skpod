@@ -1,0 +1,29 @@
+#BSUB -n 32
+#BSUB -W 00:15
+#BSUB -o "omp.%J.out"
+#BSUB -e "omp.%J.err"
+#BSUB -R "span[hosts=1]"
+
+SIZES="128 256 512"
+PARAMS="1 pi"
+THREADS="1 2 4 8 16 32"
+
+for n in $SIZES; do
+    for p in $PARAMS; do
+        echo "[SEQ] Размер сетки: $n | Граница: $p"
+        ./seq $n $p
+        echo "--------------------------------------"
+    done
+done
+
+for n in $SIZES; do
+    for p in $PARAMS; do
+        for t in $THREADS; do
+            echo "[OMP] Размер сетки: $n | Граница: $p | Потоков: $t"
+            ./omp $n $p $t
+            echo "--------------------------------------"
+        done
+    done
+done
+
+echo "ну всё"

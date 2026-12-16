@@ -1,0 +1,23 @@
+#!/bin/bash
+#BSUB -n 2
+#BSUB -W 00:20
+#BSUB -o "cuda.%J.out"
+#BSUB -e "cuda.%J.err"
+#BSUB -R "span[hosts=1]"
+#BSUB -gpu "num=2:mode=exclusive_process"
+
+SIZES="128 256 512 768"
+PARAMS="1 pi"
+GPUS="1 2"
+
+for n in $SIZES; do
+    for p in $PARAMS; do
+        for g in $GPUS; do
+            echo "[CUDA] Размер сетки: $n | Граница: $p | GPU: $g"
+            mpirun -np $g ./cuda $n $p
+            echo "--------------------------------------"
+        done
+    done
+done
+
+echo "ну всё"

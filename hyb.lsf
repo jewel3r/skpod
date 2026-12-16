@@ -1,0 +1,27 @@
+#BSUB -n 32
+#BSUB -W 00:15
+#BSUB -o "run.%J.out"
+#BSUB -e "run.%J.err"
+#BSUB -R "span[hosts=1]"
+
+SIZES="128 256 512"
+PARAMS="1 pi"
+THREADS="1 2 4 8 16 32"
+MPI_PROCS="1 2 4 8 16 32"
+MAX_SLOTS=32
+
+for n in $SIZES; do
+    for p in $PARAMS; do
+        for np in $MPI_PROCS; do
+            for t in $THREADS; do
+                if [ $((np * t)) -le $MAX_SLOTS ] && [ $np -gt 1 ] && [ $t -gt 1 ]; then
+                    echo "[HYBRID] Размер сетки: $n | Граница: $p | Процессов: $np | Потоков: $t"
+                    OMP_NUM_THREADS=$t mpirun -np $np ./hybrid $n $p
+                    echo "--------------------------------------"
+                fi
+            done
+        done
+    done
+done
+
+echo "ну всё"

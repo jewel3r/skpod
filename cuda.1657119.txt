@@ -1,0 +1,225 @@
+Sender: LSF System <lsfadmin@polus-c4-ib.bmc.hpc.cs.msu.ru>
+Subject: Job 1657119: <#!/bin/bash;#BSUB -n 2;#BSUB -W 00:15;#BSUB -o "cuda.%J.out";#BSUB -e "cuda.%J.err";#BSUB -R "span[hosts=1]";#BSUB -gpu "num=2"; SIZES="128 256 512 800";PARAMS="1 pi";GPUS="1 2"; for n in $SIZES; do;    for p in $PARAMS; do;        for g in $GPUS; do;            echo "[CUDA] Размер сетки: $n | Граница: $p | GPU: $g";            mpirun -np $g ./cuda $n $p;            echo "--------------------------------------";        done;    done;done; echo "ну всё"> in cluster <MSUCluster> Done
+
+Job <#!/bin/bash;#BSUB -n 2;#BSUB -W 00:15;#BSUB -o "cuda.%J.out";#BSUB -e "cuda.%J.err";#BSUB -R "span[hosts=1]";#BSUB -gpu "num=2"; SIZES="128 256 512 800";PARAMS="1 pi";GPUS="1 2"; for n in $SIZES; do;    for p in $PARAMS; do;        for g in $GPUS; do;            echo "[CUDA] Размер сетки: $n | Граница: $p | GPU: $g";            mpirun -np $g ./cuda $n $p;            echo "--------------------------------------";        done;    done;done; echo "ну всё"> was submitted from host <polus-ib.bmc.hpc.cs.msu.ru> by user <edu-cmc-skmodel26-628-05> in cluster <MSUCluster> at Mon Dec 14 13:42:39 2026
+Job was executed on host(s) <2*polus-c4-ib.bmc.hpc.cs.msu.ru>, in queue <short>, as user <edu-cmc-skmodel26-628-05> in cluster <MSUCluster> at Mon Dec 14 13:42:40 2026
+</home_edu/edu-cmc-skmodel26-628/edu-cmc-skmodel26-628-05> was used as the home directory.
+</home_edu/edu-cmc-skmodel26-628/edu-cmc-skmodel26-628-05> was used as the working directory.
+Started at Mon Dec 14 13:42:40 2026
+Terminated at Mon Dec 14 13:42:52 2026
+Results reported at Mon Dec 14 13:42:52 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -n 2
+#BSUB -W 00:15
+#BSUB -o "cuda.%J.out"
+#BSUB -e "cuda.%J.err"
+#BSUB -R "span[hosts=1]"
+#BSUB -gpu "num=2"
+
+SIZES="128 256 512 800"
+PARAMS="1 pi"
+GPUS="1 2"
+
+for n in $SIZES; do
+    for p in $PARAMS; do
+        for g in $GPUS; do
+            echo "[CUDA] Размер сетки: $n | Граница: $p | GPU: $g"
+            mpirun -np $g ./cuda $n $p
+            echo "--------------------------------------"
+        done
+    done
+done
+
+echo "ну всё"
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   13.22 sec.
+    Max Memory :                                 34 MB
+    Average Memory :                             6.25 MB
+    Total Requested Memory :                     -
+    Delta Memory :                               -
+    Max Swap :                                   -
+    Max Processes :                              6
+    Max Threads :                                15
+    Run time :                                   15 sec.
+    Turnaround time :                            13 sec.
+
+The output (if any) follows:
+
+[CUDA] Размер сетки: 128 | Граница: 1 | GPU: 1
+Error = 3.729276e-05
+Elapsed time = 0.007 seconds
+Init time = 0.089265 seconds
+Compute time = 0.003044 seconds
+H2D/D2H copy time = 0.002153 seconds
+Comm time = 0.001566 seconds
+Error time = 0.000407 seconds
+Finalize time = 0.000846 seconds
+--------------------------------------
+[CUDA] Размер сетки: 128 | Граница: 1 | GPU: 2
+Error = 3.729276e-05
+Elapsed time = 0.007 seconds
+Init time = 0.153596 seconds
+Compute time = 0.002393 seconds
+H2D/D2H copy time = 0.002953 seconds
+Comm time = 0.001707 seconds
+Error time = 0.000365 seconds
+Finalize time = 0.001174 seconds
+--------------------------------------
+[CUDA] Размер сетки: 128 | Граница: pi | GPU: 1
+Error = 3.729276e-05
+Elapsed time = 0.007 seconds
+Init time = 0.084167 seconds
+Compute time = 0.003042 seconds
+H2D/D2H copy time = 0.002182 seconds
+Comm time = 0.001478 seconds
+Error time = 0.000403 seconds
+Finalize time = 0.000889 seconds
+--------------------------------------
+[CUDA] Размер сетки: 128 | Граница: pi | GPU: 2
+Error = 3.729276e-05
+Elapsed time = 0.007 seconds
+Init time = 0.144343 seconds
+Compute time = 0.002385 seconds
+H2D/D2H copy time = 0.002941 seconds
+Comm time = 0.001681 seconds
+Error time = 0.000360 seconds
+Finalize time = 0.001124 seconds
+--------------------------------------
+[CUDA] Размер сетки: 256 | Граница: 1 | GPU: 1
+Error = 2.415287e-06
+Elapsed time = 0.028 seconds
+Init time = 0.086353 seconds
+Compute time = 0.020458 seconds
+H2D/D2H copy time = 0.005571 seconds
+Comm time = 0.002323 seconds
+Error time = 0.001889 seconds
+Finalize time = 0.001686 seconds
+--------------------------------------
+[CUDA] Размер сетки: 256 | Граница: 1 | GPU: 2
+Error = 2.415287e-06
+Elapsed time = 0.021 seconds
+Init time = 0.145656 seconds
+Compute time = 0.011265 seconds
+H2D/D2H copy time = 0.007340 seconds
+Comm time = 0.003626 seconds
+Error time = 0.001159 seconds
+Finalize time = 0.002041 seconds
+--------------------------------------
+[CUDA] Размер сетки: 256 | Граница: pi | GPU: 1
+Error = 2.415287e-06
+Elapsed time = 0.028 seconds
+Init time = 0.086686 seconds
+Compute time = 0.020426 seconds
+H2D/D2H copy time = 0.005446 seconds
+Comm time = 0.002145 seconds
+Error time = 0.001885 seconds
+Finalize time = 0.001677 seconds
+--------------------------------------
+[CUDA] Размер сетки: 256 | Граница: pi | GPU: 2
+Error = 2.415287e-06
+Elapsed time = 0.021 seconds
+Init time = 0.118962 seconds
+Compute time = 0.011314 seconds
+H2D/D2H copy time = 0.007336 seconds
+Comm time = 0.003597 seconds
+Error time = 0.001163 seconds
+Finalize time = 0.002039 seconds
+--------------------------------------
+[CUDA] Размер сетки: 512 | Граница: 1 | GPU: 1
+Error = 1.522934e-07
+Elapsed time = 0.198 seconds
+Init time = 0.104893 seconds
+Compute time = 0.167920 seconds
+H2D/D2H copy time = 0.021158 seconds
+Comm time = 0.008536 seconds
+Error time = 0.012617 seconds
+Finalize time = 0.007366 seconds
+--------------------------------------
+[CUDA] Размер сетки: 512 | Граница: 1 | GPU: 2
+Error = 1.522934e-07
+Elapsed time = 0.123 seconds
+Init time = 0.130901 seconds
+Compute time = 0.085348 seconds
+H2D/D2H copy time = 0.027335 seconds
+Comm time = 0.012934 seconds
+Error time = 0.006729 seconds
+Finalize time = 0.008199 seconds
+--------------------------------------
+[CUDA] Размер сетки: 512 | Граница: pi | GPU: 1
+Error = 1.522934e-07
+Elapsed time = 0.198 seconds
+Init time = 0.104532 seconds
+Compute time = 0.168185 seconds
+H2D/D2H copy time = 0.021866 seconds
+Comm time = 0.008288 seconds
+Error time = 0.012226 seconds
+Finalize time = 0.007363 seconds
+--------------------------------------
+[CUDA] Размер сетки: 512 | Граница: pi | GPU: 2
+Error = 1.522934e-07
+Elapsed time = 0.123 seconds
+Init time = 0.140151 seconds
+Compute time = 0.085453 seconds
+H2D/D2H copy time = 0.026897 seconds
+Comm time = 0.013246 seconds
+Error time = 0.006432 seconds
+Finalize time = 0.008242 seconds
+--------------------------------------
+[CUDA] Размер сетки: 800 | Граница: 1 | GPU: 1
+Error = 2.559491e-08
+Elapsed time = 0.732 seconds
+Init time = 0.160286 seconds
+Compute time = 0.660590 seconds
+H2D/D2H copy time = 0.047927 seconds
+Comm time = 0.023328 seconds
+Error time = 0.044988 seconds
+Finalize time = 0.026050 seconds
+--------------------------------------
+[CUDA] Размер сетки: 800 | Граница: 1 | GPU: 2
+Error = 2.559491e-08
+Elapsed time = 0.414 seconds
+Init time = 0.196749 seconds
+Compute time = 0.333653 seconds
+H2D/D2H copy time = 0.050640 seconds
+Comm time = 0.031391 seconds
+Error time = 0.023936 seconds
+Finalize time = 0.025862 seconds
+--------------------------------------
+[CUDA] Размер сетки: 800 | Граница: pi | GPU: 1
+Error = 2.559491e-08
+Elapsed time = 0.733 seconds
+Init time = 0.159832 seconds
+Compute time = 0.660567 seconds
+H2D/D2H copy time = 0.048920 seconds
+Comm time = 0.023563 seconds
+Error time = 0.044999 seconds
+Finalize time = 0.025965 seconds
+--------------------------------------
+[CUDA] Размер сетки: 800 | Граница: pi | GPU: 2
+Error = 2.559491e-08
+Elapsed time = 0.416 seconds
+Init time = 0.202706 seconds
+Compute time = 0.333625 seconds
+H2D/D2H copy time = 0.053361 seconds
+Comm time = 0.033088 seconds
+Error time = 0.023975 seconds
+Finalize time = 0.025855 seconds
+--------------------------------------
+ну всё
+
+
+PS:
+
+Read file <cuda.1657119.err> for stderr output of this job.
+
